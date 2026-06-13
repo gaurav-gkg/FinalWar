@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4fbf7;
+  --foreground: #1e293b;
+  
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(204, 230, 219, 0.5);
+  
+  --color-sage-50: #f4faf6;
+  --color-sage-100: #e2f3e8;
+  --color-sage-200: #c6e6d3;
+  --color-sage-500: #2d8a57;
+  --color-sage-600: #206b41;
+  --color-sage-750: #144e2e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  
+  --color-sage-50: var(--color-sage-50);
+  --color-sage-100: var(--color-sage-100);
+  --color-sage-200: var(--color-sage-200);
+  --color-sage-500: var(--color-sage-500);
+  --color-sage-600: var(--color-sage-600);
+  --color-sage-750: var(--color-sage-750);
+  
+  --font-sans: var(--font-geist-sans), Inter, sans-serif;
+  --font-mono: var(--font-geist-mono), Courier, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1315;
+    --foreground: #f1f5f9;
+    
+    --card-bg: rgba(18, 30, 32, 0.85);
+    --card-border: rgba(45, 70, 65, 0.4);
+    
+    --color-sage-50: #0f241d;
+    --color-sage-100: #1b382d;
+    --color-sage-200: #274d3f;
+    --color-sage-500: #3ebf81;
+    --color-sage-600: #36a46e;
+    --color-sage-750: #2a8155;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  background-attachment: fixed;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(198, 230, 211, 0.3) 0px, transparent 40%),
+    radial-gradient(at 100% 100%, rgba(200, 220, 240, 0.25) 0px, transparent 40%);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(27, 56, 45, 0.25) 0px, transparent 40%),
+      radial-gradient(at 100% 100%, rgba(15, 23, 42, 0.4) 0px, transparent 40%);
+  }
+}
+
+/* Custom transitions and scrollbar */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animations for layout entries */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-delay-100 {
+  animation-delay: 100ms;
+}
+.anim-delay-200 {
+  animation-delay: 200ms;
+}
+.anim-delay-300 {
+  animation-delay: 300ms;
+}
